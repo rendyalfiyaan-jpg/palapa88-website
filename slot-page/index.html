@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slot - Palapa88</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 78px;
+      background: #222222;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      padding: 0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+      padding: 8px 16px 12px;
+      background: #222222;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(50vw, 100px);
+      height: auto;
+      mix-blend-mode: screen;
+    }
+
+    .auth-actions {
+      display: flex;
+      gap: 8px;
+      transform: translateX(8px);
+    }
+
+    .auth-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border: 1px solid goldenrod;
+      border-radius: 5px;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .auth-button.primary {
+      background: goldenrod;
+      color: #222222;
+      font-weight: 600;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slides {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      border-radius: 0;
+      touch-action: pan-x;
+    }
+
+    .slides::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+
+    .slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .indicators {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 8px 10px;
+      background: transparent;
+    }
+
+    .indicator {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: goldenrod;
+      cursor: pointer;
+    }
+
+    .indicator[aria-current="true"] {
+      transform: scale(1.25);
+    }
+
+    .search-field {
+      position: relative;
+      display: block;
+      width: min(calc(100% - 32px), 520px);
+      margin: 12px auto 0;
+    }
+
+    .search-field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 20px 0 40px;
+      border: 1px solid goldenrod;
+      border-radius: 7px;
+      outline: none;
+      background: #2b2b2b;
+      color: #ffffff;
+      font: inherit;
+      font-size: clamp(16px, 1.8vw, 20px);
+    }
+
+    .search-field input::placeholder {
+      color: #8a8e92;
+      opacity: 1;
+    }
+
+    .search-field svg {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      transform: translateY(-50%);
+      fill: none;
+      stroke: #a0a5a8;
+      stroke-linecap: round;
+      stroke-width: 2.5;
+      pointer-events: none;
+    }
+
+    .categories {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 16px;
+      padding-left: 4px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .provider-selection {
+      position: relative;
+      width: 150px;
+      margin: 0 0 8px 5px;
+    }
+
+    .provider-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 38px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 0;
+      background: #1e1e1e;
+      color: #ffffff;
+      font: inherit;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .provider-toggle::after {
+      width: 0;
+      height: 0;
+      border-top: 7px solid #aeb8d0;
+      border-right: 7px solid transparent;
+      border-left: 7px solid transparent;
+      content: "";
+      transition: transform 0.2s ease;
+    }
+
+    .provider-selection.open .provider-toggle::after {
+      transform: rotate(180deg);
+    }
+
+    .provider-backdrop {
+      position: fixed;
+      z-index: 1200;
+      inset: 0;
+      display: none;
+      background: rgba(0, 0, 0, 0.48);
+    }
+
+    .provider-backdrop.open {
+      display: block;
+    }
+
+    .provider-sheet {
+      position: fixed;
+      z-index: 1201;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      max-height: 50vh;
+      transform: translateY(100%);
+      overflow: hidden;
+      background: #1d1d23;
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s ease;
+    }
+
+    .provider-backdrop.open .provider-sheet {
+      transform: translateY(0);
+    }
+
+    .provider-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      padding: 0 8px;
+      border-bottom: 1px solid #303039;
+    }
+
+    .provider-sheet-header h2 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .provider-close {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .provider-close::before,
+    .provider-close::after {
+      position: absolute;
+      top: 15px;
+      left: 5px;
+      width: 23px;
+      height: 3px;
+      border-radius: 3px;
+      background: #777a81;
+      content: "";
+    }
+
+    .provider-close::before {
+      transform: rotate(45deg);
+    }
+
+    .provider-close::after {
+      transform: rotate(-45deg);
+    }
+
+    .provider-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 52px;
+      padding: 0 8px;
+      border: 0;
+      border-bottom: 1px solid #303039;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 18px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .provider-option.selected {
+      background: goldenrod;
+      color: #1d1d1d;
+    }
+
+    .provider-option.selected .provider-logo {
+      filter: brightness(0) invert(0);
+    }
+
+    .provider-logo {
+      max-width: 150px;
+      max-height: 42px;
+      object-fit: contain;
+    }
+
+    .provider-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 8px;
+    }
+
+    .provider-reset,
+    .provider-confirm {
+      height: 50px;
+      border: 0;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .provider-reset {
+      background: #35353d;
+      color: #888a91;
+    }
+
+    .provider-confirm {
+      background: #f1cf8a;
+      color: #1d1d1d;
+      box-shadow: inset 0 -4px 0 #b99454;
+    }
+
+    .category-button {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 4px;
+      min-height: 38px;
+      padding: 5px 8px;
+      border: 1px solid #444444;
+      border-radius: 6px;
+      background: #2b2b2b;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .category-button img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+    }
+
+    .category-button.active {
+      border-color: goldenrod;
+      background: goldenrod;
+      color: #1d1d1d;
+      font-weight: 600;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 4px 24px;
+    }
+
+    .game-grid article {
+      display: grid;
+      grid-template-rows: auto 38px 26px;
+      align-content: start;
+    }
+
+    .game-grid article[hidden] {
+      display: none;
+    }
+
+    .game-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .search-empty {
+      margin: 24px 16px;
+      color: #b8b8b8;
+      text-align: center;
+    }
+
+    .game-name {
+      margin: 6px 0 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 16px;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .game-percentage {
+      margin: 8px 0 0;
+      color: #b8b8b8;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .percentage-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #414141;
+    }
+
+    .percentage-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: currentColor;
+    }
+
+    .percentage-value {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px #000000;
+    }
+
+    .game-percentage.percentage-red {
+      color: #ff5a5a;
+    }
+
+    .game-percentage.percentage-yellow {
+      color: #ffd54f;
+    }
+
+    .game-percentage.percentage-green {
+      color: #4ade80;
+    }
+
+    .bottom-navigation {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1100;
+      display: flex;
+      justify-content: space-around;
+      min-height: 68px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      background: #222222;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, .24);
+    }
+
+    .bottom-navigation-item {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      padding: 0 2px;
+      border: 0;
+      background: transparent;
+      color: #a4a8aa;
+      font: 400 clamp(11px, 2.5vw, 15px) Arial, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .bottom-navigation-item svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .bottom-navigation-item:first-child svg,
+    .bottom-navigation-item:nth-child(3) svg,
+    .bottom-navigation-item:nth-child(4) svg {
+      fill: none;
+    }
+
+    .bottom-navigation-item.active {
+      color: goldenrod;
+      font-weight: 700;
+    }
+
+    .bottom-navigation-item:focus-visible {
+      outline: 2px solid #e8bd72;
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slides {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <img class="brand-logo" src="images/logo.png" alt="Palapa88">
+      <nav class="auth-actions" aria-label="Akun">
+        <a class="auth-button" href="../login/masuk-index.html?v=back-button-3">Masuk</a>
+        <a class="auth-button primary" href="../login/daftar-index.html?v=back-button-3">Daftar</a>
+      </nav>
+    </header>
+    <section class="carousel" aria-label="Promosi">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="images/angpao.png" alt="Bonus angpao bertambah"></div>
+        <div class="slide"><img src="images/papan-peringkat.png" alt="Papan peringkat Natal dan Tahun Baru"></div>
+        <div class="slide"><img src="images/turnamen-turnover.png" alt="Turnamen turnover harian"></div>
+      </div>
+      <div class="indicators" aria-label="Pilih gambar">
+        <button class="indicator" type="button" aria-label="Gambar 1" aria-current="true"></button>
+        <button class="indicator" type="button" aria-label="Gambar 2" aria-current="false"></button>
+        <button class="indicator" type="button" aria-label="Gambar 3" aria-current="false"></button>
+      </div>
+    </section>
+    <label class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="7.2"></circle>
+        <path d="m16.2 16.2 5 5"></path>
+      </svg>
+      <input type="search" aria-label="Cari nama game atau penyedia" placeholder="Nama Game | Penyedia">
+    </label>
+    <nav class="categories" aria-label="Kategori game">
+      <a class="category-button" href="../index.html#home" aria-label="Kembali ke halaman utama"><img src="images/icon-top.png" alt="">Top</a>
+      <button class="category-button" type="button"><img src="images/icon-slot.png" alt="">Slot</button>
+      <a class="category-button" href="../live-casino/index.html?from=slot&v=2" aria-label="Buka halaman Live Casino"><img src="images/icon-live-kasino.png" alt="">Live Casino</a>
+      <button class="category-button" type="button"><img src="images/icon-fishing.png" alt="">Fishing</button>
+      <button class="category-button" type="button"><img src="images/icon-sports.png" alt="">Sport</button>
+      <button class="category-button" type="button"><img src="images/icon-egames.png" alt="">E-Games</button>
+      <button class="category-button" type="button"><img src="images/icon-penyedia.png" alt="">Penyedia</button>
+    </nav>
+    <div class="provider-selection" id="provider-selection">
+      <button class="provider-toggle" id="provider-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span>Penyedia</span>
+      </button>
+    </div>
+    <div class="provider-backdrop" id="provider-backdrop" aria-hidden="true">
+      <section class="provider-sheet" role="dialog" aria-modal="true" aria-labelledby="provider-title">
+        <header class="provider-sheet-header">
+          <h2 id="provider-title">Penyedia</h2>
+          <button class="provider-close" id="provider-close" type="button" aria-label="Tutup"></button>
+        </header>
+        <div class="provider-list" role="listbox" aria-label="Pilih penyedia">
+          <button class="provider-option" type="button" role="option" aria-selected="false" data-provider="Pragmatic Play">
+            <span>Pragmatic Play</span><img class="provider-logo" src="images/provider-pragmatic-play.png" alt="Pragmatic Play">
+          </button>
+          <button class="provider-option" type="button" role="option" aria-selected="false" data-provider="PG Soft">
+            <span>PG Soft</span><img class="provider-logo" src="images/provider-pg-soft.png" alt="PG Soft">
+          </button>
+          <button class="provider-option" type="button" role="option" aria-selected="false" data-provider="FA CHAI">
+            <span>FA CHAI</span><img class="provider-logo" src="images/provider-fa-chai.png" alt="FA CHAI">
+          </button>
+          <button class="provider-option" type="button" role="option" aria-selected="false" data-provider="JILI">
+            <span>JILI</span><img class="provider-logo" src="images/provider-jili.png" alt="JILI">
+          </button>
+          <button class="provider-option" type="button" role="option" aria-selected="false" data-provider="Yggdrasil">
+            <span>Yggdrasil</span><img class="provider-logo" src="images/provider-yggdrasil.png" alt="Yggdrasil">
+          </button>
+        </div>
+        <div class="provider-actions">
+          <button class="provider-reset" id="provider-reset" type="button">Atur ulang</button>
+          <button class="provider-confirm" id="provider-confirm" type="button">Konfirmasi</button>
+        </div>
+      </section>
+    </div>
+    <section class="game-grid" aria-label="Daftar permainan">
+      <article><img src="images/five-lions.png" alt="5 Lions"><p class="game-name">5 Lions</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/aztec-bonanza.png" alt="Aztec Bonanza"><p class="game-name">Aztec Bonanza</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/aztec-gems.png" alt="Aztec Gems"><p class="game-name">Aztec Gems</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/big-juan.png" alt="Big Juan"><p class="game-name">Big Juan</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/bonanza-gold.png" alt="Bonanza Gold"><p class="game-name">Bonanza Gold</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/buffalo-king.png" alt="Buffalo King"><p class="game-name">Buffalo King</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/butterfly-blossom.png" alt="Butterfly Blossom"><p class="game-name">Butterfly Blossom</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/caishen-wins.png" alt="Caishen Wins"><p class="game-name">Caishen Wins</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/caishens-gold.png" alt="Caishen's Gold"><p class="game-name">Caishen's Gold</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/captains-bounty.png" alt="Captain's Bounty"><p class="game-name">Captain's Bounty</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/chinese-new-year-2.png" alt="Chinese New Year 2"><p class="game-name">Chinese New Year 2</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/christmas-carol.png" alt="Christmas Carol"><p class="game-name">Christmas Carol</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/cocktail-nights.png" alt="Cocktail Nights"><p class="game-name">Cocktail Nights</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/crazy-777.png" alt="Crazy 777"><p class="game-name">Crazy 777</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/diamond-strike.png" alt="Diamond Strike"><p class="game-name">Diamond Strike</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/diner-delights.png" alt="Diner Delights"><p class="game-name">Diner Delights</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/double-fortune.png" alt="Double Fortune"><p class="game-name">Double Fortune</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/dragon-hatch.png" alt="Dragon Hatch"><p class="game-name">Dragon Hatch</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/dreams-of-macau.png" alt="Dreams of Macau"><p class="game-name">Dreams of Macau</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/elemental-gems.png" alt="Elemental Gems"><p class="game-name">Elemental Gems</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/eztec-gems.png" alt="Eztec Gems"><p class="game-name">Eztec Gems</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/feng-shen.png" alt="Feng Shen"><p class="game-name">Feng Shen</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/fortuner-ox.png" alt="Fortuner Ox"><p class="game-name">Fortuner Ox</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/fortuner-tiger.png" alt="Fortuner Tiger"><p class="game-name">Fortuner Tiger</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/fruit-party.png" alt="Fruit Party"><p class="game-name">Fruit Party</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/ganesha-fortune.png" alt="Ganesha Fortune"><p class="game-name">Ganesha Fortune</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/gates-of-gatotkaca.png" alt="Gates of Gatotkaca"><p class="game-name">Gates of Gatotkaca</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/gates-of-gatotkaca-1000.png" alt="Gates of Gatotkaca 1000"><p class="game-name">Gates of Gatotkaca 1000</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/gates-of-olympus.png" alt="Gates of Olympus"><p class="game-name">Gates of Olympus</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/gates-olympus-super.png" alt="Gates of Olympus Super Scatter"><p class="game-name">Gates of Olympus Super Scatter</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/golden-joker.png" alt="Golden Joker"><p class="game-name">Golden Joker</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/great-rhino.png" alt="Great Rhino"><p class="game-name">Great Rhino</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/happy-duo-bao.png" alt="Happy Duo Bao"><p class="game-name">Happy Duo Bao</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/jili-caishen.png" alt="Jili Caishen"><p class="game-name">Jili Caishen</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/jokers-jewels.png" alt="Joker's Jewels"><p class="game-name">Joker's Jewels</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/jurassic-kingdom.png" alt="Jurassic Kingdom"><p class="game-name">Jurassic Kingdom</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/leprechaun-riches.png" alt="Leprechaun Riches"><p class="game-name">Leprechaun Riches</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/lucky-fortunes.png" alt="Lucky Fortunes"><p class="game-name">Lucky Fortunes</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/lucky-neko.png" alt="Lucky Neko"><p class="game-name">Lucky Neko</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/madame-destiny.png" alt="Madame Destiny"><p class="game-name">Madame Destiny</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/mahjong-3-ways.png" alt="Mahjong Wins 3 Black Scatter"><p class="game-name">Mahjong Wins 3 Black Scatter</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/mahjong-ways.png" alt="Mahjong Ways"><p class="game-name">Mahjong Ways</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/mystic-chief.png" alt="Mystic Chief"><p class="game-name">Mystic Chief</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/olympus-1000.png" alt="Gates of Olympus 1000"><p class="game-name">Gates of Olympus 1000</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/pandas-fortune.png" alt="Panda's Fortune"><p class="game-name">Panda's Fortune</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/pgsoft-lucky-neko.png" alt="PGSoft Lucky Neko"><p class="game-name">PGSoft Lucky Neko</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/power-of-thor.png" alt="Power of Thor Megaways"><p class="game-name">Power of Thor Megaways</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/prosperity-fortune-tree.png" alt="Prosperity Fortune Tree"><p class="game-name">Prosperity Fortune Tree</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/queen-of-bounty.png" alt="Queen of Bounty"><p class="game-name">Queen of Bounty</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/rich-man.png" alt="Rich Man"><p class="game-name">Rich Man</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/scarab-queen.png" alt="John Hunter and the Tomb of the Scarab Queen"><p class="game-name">John Hunter and the Tomb of the Scarab Queen</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/spirited-wonders.png" alt="Spirited Wonders"><p class="game-name">Spirited Wonders</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/starlight-princess-1000.png" alt="Starlight Princess 1000"><p class="game-name">Starlight Princess 1000</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/starlight-christmas.png" alt="Starlight Christmas"><p class="game-name">Starlight Christmas</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/starlight-princess.png" alt="Starlight Princess"><p class="game-name">Starlight Princess</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/sugar-rush.png" alt="Sugar Rush"><p class="game-name">Sugar Rush</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/super-x.png" alt="Super X"><p class="game-name">Super X</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/sweet-bonanza-xmas.png" alt="Sweet Bonanza Xmas"><p class="game-name">Sweet Bonanza Xmas</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/sweet-bonanza.png" alt="Sweet Bonanza"><p class="game-name">Sweet Bonanza</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/sweet-land.png" alt="Sweet Land"><p class="game-name">Sweet Land</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/the-dog-house.png" alt="The Dog House"><p class="game-name">The Dog House</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/the-great-icescape.png" alt="The Great Icescape"><p class="game-name">The Great Icescape</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/the-hand-of-midas.png" alt="The Hand of Midas"><p class="game-name">The Hand of Midas</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/the-tweety-house.png" alt="The Tweety House"><p class="game-name">The Tweety House</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/treasures-of-aztec.png" alt="Treasures of Aztec"><p class="game-name">Treasures of Aztec</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/trolls-bridge.png" alt="Trolls Bridge"><p class="game-name">Trolls Bridge</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/ways-of-qilin.png" alt="Ways of the Qilin"><p class="game-name">Ways of the Qilin</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/wild-bandito-pgsoft.png" alt="Wild Bandito"><p class="game-name">Wild Bandito</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/wild-bounty-showdown.png" alt="Wild Bounty Showdown"><p class="game-name">Wild Bounty Showdown</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/wild-west-gold.png" alt="Wild West Gold"><p class="game-name">Wild West Gold</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/wisdom-of-athena.png" alt="Wisdom of Athena"><p class="game-name">Wisdom of Athena</p><p class="game-percentage">RTP: --%</p></article>
+      <article><img src="images/mahjong-ways-2.png" alt="Mahjong Ways 2"><p class="game-name">Mahjong Ways 2</p><p class="game-percentage">RTP: --%</p></article>
+    </section>
+    <p class="search-empty" id="search-empty" aria-live="polite" hidden>Game tidak ditemukan.</p>
+  </main>
+  <nav class="bottom-navigation" aria-label="Navigasi utama">
+    <a class="bottom-navigation-item" href="../menu/" aria-label="Menu">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 8h18M5 16h13M5 24h18" />
+        <path d="m23 13 5 3-5 3M23 21l5 3-5 3" />
+      </svg>
+      <span>Menu</span>
+    </a>
+    <a class="bottom-navigation-item active" href="../index.html#home" aria-label="Games" aria-current="page">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="m3 14 13-11 13 11h-4v14h-7v-9h-5v9H7V14z" />
+      </svg>
+      <span>Games</span>
+    </a>
+    <a class="bottom-navigation-item" href="../login/masuk-index.html?v=back-button-3" aria-label="Deposit">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 7h20a3 3 0 0 1 3 3v17H7a3 3 0 0 1-3-3V8a1 1 0 0 1 1-1z" />
+        <path d="M4 11h19M21 17h7v6h-7a3 3 0 0 1 0-6z" />
+      </svg>
+      <span>Deposit</span>
+    </a>
+    <a class="bottom-navigation-item" href="../index.html#promosi" aria-label="Promosi">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="m11 5 13-2 4 22-13 3zM7 7 3 25l10 3M15 5 8 4 4 22" />
+        <circle cx="22" cy="9" r="1.5" />
+      </svg>
+      <span>Promosi</span>
+    </a>
+    <a class="bottom-navigation-item" href="../login/masuk-index.html?v=back-button-3" aria-label="Akun">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="9" r="6" />
+        <path d="M4 28c0-6 5-10 12-10s12 4 12 10z" />
+      </svg>
+      <span>Akun</span>
+    </a>
+  </nav>
+  <script>
+    const searchInput = document.querySelector(".search-field input");
+    const gameCards = [...document.querySelectorAll(".game-grid article")];
+    const searchEmpty = document.querySelector("#search-empty");
+
+    const gamesByProvider = {
+      "Pragmatic Play": new Set([
+        "aztec-gems.png", "big-juan.png", "buffalo-king.png", "caishen-wins.png",
+        "crazy-777.png", "diamond-strike.png", "diner-delights.png",
+        "elemental-gems.png", "fruit-party.png", "gates-of-olympus.png",
+        "gates-olympus-super.png", "great-rhino.png", "jokers-jewels.png",
+        "leprechaun-riches.png", "madame-destiny.png", "starlight-christmas.png",
+        "starlight-princess-1000.png", "starlight-princess.png", "sugar-rush.png",
+        "sweet-bonanza-xmas.png", "sweet-bonanza.png", "the-dog-house.png",
+        "the-hand-of-midas.png", "wild-west-gold.png", "wild-bounty-showdown.png",
+        "wisdom-of-athena.png"
+      ]),
+      "PG Soft": new Set([
+        "butterfly-blossom.png", "captains-bounty.png", "chinese-new-year-2.png",
+        "cocktail-nights.png", "dragon-hatch.png", "dreams-of-macau.png",
+        "fortuner-ox.png", "fortuner-tiger.png", "ganesha-fortune.png",
+        "gates-of-gatotkaca.png", "gates-of-gatotkaca-1000.png", "lucky-neko.png",
+        "mahjong-3-ways.png", "mahjong-ways.png", "mahjong-ways-2.png",
+        "mystic-chief.png", "pandas-fortune.png", "pgsoft-lucky-neko.png",
+        "prosperity-fortune-tree.png", "queen-of-bounty.png", "rich-man.png",
+        "sweet-land.png", "the-great-icescape.png", "treasures-of-aztec.png",
+        "ways-of-qilin.png", "wild-bandito-pgsoft.png"
+      ]),
+      "FA CHAI": new Set(["feng-shen.png", "happy-duo-bao.png"]),
+      "JILI": new Set(["jili-caishen.png", "super-x.png"]),
+      "Yggdrasil": new Set(["power-of-thor.png", "trolls-bridge.png"])
+    };
+    let activeProvider = null;
+
+    function filterGames() {
+      const query = searchInput.value.trim().toLocaleLowerCase("id");
+      let visibleCount = 0;
+      gameCards.forEach(card => {
+        const gameName = card.querySelector(".game-name").textContent.toLocaleLowerCase("id");
+        const imageName = card.querySelector("img").getAttribute("src").split("/").pop();
+        const matchesQuery = gameName.includes(query);
+        const matchesProvider = !activeProvider || gamesByProvider[activeProvider]?.has(imageName);
+        const matches = matchesQuery && matchesProvider;
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      searchEmpty.hidden = visibleCount > 0;
+    }
+
+    searchInput.addEventListener("input", filterGames);
+
+    document.querySelectorAll(".game-percentage").forEach(label => {
+      const gameName = label.closest("article").querySelector(".game-name").textContent.trim();
+      const storageKey = `game-percentage:${gameName}`;
+      const savedPercentage = localStorage.getItem(storageKey);
+      let percentage = Number(savedPercentage);
+      if (
+        savedPercentage === null ||
+        !Number.isFinite(percentage) ||
+        percentage < 45 ||
+        percentage > 99.7
+      ) {
+        percentage = Number((45 + Math.random() * (99.7 - 45)).toFixed(1));
+        localStorage.setItem(storageKey, String(percentage));
+      }
+      label.innerHTML = `<span class="percentage-track" role="progressbar" aria-label="Persentase game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percentage}"><span class="percentage-fill" style="width: ${percentage}%"></span><span class="percentage-value">${percentage}%</span></span>`;
+      if (percentage > 80) {
+        label.classList.add("percentage-green");
+      } else if (percentage > 60) {
+        label.classList.add("percentage-yellow");
+      } else if (percentage > 40) {
+        label.classList.add("percentage-red");
+      }
+    });
+
+    const slides = document.querySelector("#slides");
+    const carousel = document.querySelector(".carousel");
+    const indicators = [...document.querySelectorAll(".indicator")];
+    let activeIndex = 0;
+    let autoplayTimer;
+
+    function showSlide(index) {
+      activeIndex = (index + indicators.length) % indicators.length;
+      slides.scrollTo({ left: activeIndex * slides.clientWidth, behavior: "smooth" });
+      updateControls();
+    }
+
+    function updateControls() {
+      indicators.forEach((indicator, index) => {
+        indicator.setAttribute("aria-current", String(index === activeIndex));
+      });
+    }
+
+    function stopAutoplay() {
+      window.clearInterval(autoplayTimer);
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.hidden ||
+        carousel.matches(":hover") ||
+        carousel.contains(document.activeElement)
+      ) {
+        return;
+      }
+      autoplayTimer = window.setInterval(() => showSlide(activeIndex + 1), 2000);
+    }
+
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener("click", () => showSlide(index));
+    });
+    slides.addEventListener("scroll", () => {
+      const index = Math.round(slides.scrollLeft / slides.clientWidth);
+      if (index !== activeIndex) {
+        activeIndex = index;
+        updateControls();
+      }
+    }, { passive: true });
+    carousel.addEventListener("pointerdown", stopAutoplay);
+    carousel.addEventListener("pointerup", startAutoplay);
+    carousel.addEventListener("pointercancel", startAutoplay);
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", () => {
+      if (!carousel.contains(document.activeElement)) {
+        startAutoplay();
+      }
+    });
+    document.addEventListener("visibilitychange", startAutoplay);
+    startAutoplay();
+
+    const providerSelection = document.querySelector("#provider-selection");
+    const providerToggle = document.querySelector("#provider-toggle");
+    const providerLabel = providerToggle.querySelector("span");
+    const providerBackdrop = document.querySelector("#provider-backdrop");
+    const providerClose = document.querySelector("#provider-close");
+    const providerReset = document.querySelector("#provider-reset");
+    const providerConfirm = document.querySelector("#provider-confirm");
+    const providerOptions = [...document.querySelectorAll(".provider-option")];
+    let draftProvider = null;
+
+    function showProviderChoice(provider) {
+      draftProvider = provider;
+      providerOptions.forEach((option) => {
+        const selected = option.dataset.provider === provider;
+        option.classList.toggle("selected", selected);
+        option.setAttribute("aria-selected", String(selected));
+      });
+    }
+
+    function openProviderSheet() {
+      showProviderChoice(activeProvider);
+      providerBackdrop.classList.add("open");
+      providerBackdrop.setAttribute("aria-hidden", "false");
+      providerToggle.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProviderSheet() {
+      providerBackdrop.classList.remove("open");
+      providerBackdrop.setAttribute("aria-hidden", "true");
+      providerToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    providerToggle.addEventListener("click", openProviderSheet);
+    providerClose.addEventListener("click", closeProviderSheet);
+    providerConfirm.addEventListener("click", closeProviderSheet);
+    providerBackdrop.addEventListener("click", (event) => {
+      if (event.target === providerBackdrop) closeProviderSheet();
+    });
+
+    providerOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        showProviderChoice(option.dataset.provider);
+      });
+    });
+
+    providerReset.addEventListener("click", () => {
+      showProviderChoice(null);
+    });
+
+    providerConfirm.addEventListener("click", () => {
+      activeProvider = draftProvider;
+      providerLabel.textContent = activeProvider || "Penyedia";
+      filterGames();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && providerBackdrop.classList.contains("open")) {
+        closeProviderSheet();
+      }
+    });
+
+    const categoryButtons = [...document.querySelectorAll("button.category-button")];
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+    const slotButton = categoryButtons.find((button) =>
+      button.textContent.trim().toLowerCase() === "slot"
+    );
+    if (slotButton) slotButton.classList.add("active");
+  </script>
+</body>
+</html>

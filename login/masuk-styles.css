@@ -1,0 +1,199 @@
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #222222;
+}
+
+.back-button {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(232, 201, 143, .75);
+  border-radius: 50%;
+  background: rgba(24, 24, 24, .86);
+  color: #fff;
+  font: 700 19px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+.back-button:hover {
+  background: #c59c32;
+  color: #181818;
+}
+
+.back-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+body.login-page {
+.banner-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .welcome {
+      margin: 24px 16px 16px;
+      color: #ffffff;
+      font: 700 clamp(16px, 2vw, 24px) Arial, sans-serif;
+      text-align: left;
+    }
+
+    .username-field {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: min(90%, 900px);
+      min-height: 52px;
+      margin: 8px auto;
+      padding: 0 20px;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      background: #181818;
+    }
+
+    .username-field svg {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #92969b;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.5;
+    }
+
+    .username-field input {
+      box-sizing: border-box;
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #d0d0d0;
+      font: 400 clamp(15px, 2.3vw, 22px) Arial, sans-serif;
+    }
+
+    .username-field input::placeholder {
+      color: #777b80;
+      opacity: 1;
+    }
+
+    .password-toggle {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .password-toggle .eye-slash {
+      display: none;
+    }
+
+    .password-toggle[aria-pressed="true"] .eye-open {
+      display: none;
+    }
+
+    .password-toggle[aria-pressed="true"] .eye-slash {
+      display: block;
+    }
+
+    .login-button {
+      box-sizing: border-box;
+      display: block;
+      width: min(90%, 900px);
+      min-height: 58px;
+      margin: 14px auto 24px;
+      border: 1px solid #f2d39b;
+      border-radius: 8px;
+      background: linear-gradient(#f2d39b, #e6bd79);
+      box-shadow: 0 0 8px rgba(242, 211, 155, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      color: #332719;
+      font: 500 clamp(18px, 2.5vw, 28px) Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .register-prompt {
+      width: min(90%, 900px);
+      margin: 18px auto 32px;
+      color: #b8b8b8;
+      font: 400 14px Arial, sans-serif;
+      text-align: left;
+    }
+
+    .register-prompt a {
+      color: #e8c98f;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .benefits {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      user-select: text;
+      -webkit-user-select: text;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      min-height: clamp(30px, 3.2vw, 48px);
+      padding: 0 2.5%;
+      color: #e8c98f;
+      background: linear-gradient(90deg, rgba(28, 31, 35, 0.72), rgba(24, 30, 43, 0.68), rgba(35, 29, 36, 0.72));
+      font: 500 clamp(9px, 0.9vw, 15px) Arial, sans-serif;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(3px, 0.6vw, 10px);
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .benefit + .benefit {
+      border-left: 1px solid rgba(232, 201, 143, 0.12);
+    }
+
+    .benefit svg {
+      flex: 0 0 auto;
+      width: clamp(12px, 1vw, 18px);
+      height: clamp(12px, 1vw, 18px);
+      fill: currentColor;
+    }
+
+    @media (max-width: 480px) {
+      .benefits {
+        padding: 0 1%;
+      }
+
+      .benefit {
+        gap: 4px;
+      }
+    }
+}

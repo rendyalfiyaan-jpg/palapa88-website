@@ -1,0 +1,123 @@
+.slots-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, dimgrey, #000);
+}
+
+.slots-page .slots-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.slots-page-main {
+  padding: 18px 0 38px;
+}
+
+.slots-page .slots-filter-nav,
+.slots-page .slots-toolbar {
+  display: flex;
+}
+
+.slots-page .slots-filter-nav {
+  margin-bottom: 12px;
+}
+
+.slots-page .slots-toolbar {
+  margin-bottom: 14px;
+}
+
+.slots-search-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(calc(100% - 32px), 1100px);
+  box-sizing: border-box;
+  margin: 0 auto 16px;
+}
+
+.slots-search-panel[hidden] {
+  display: none;
+}
+
+.slots-search-panel input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 5px;
+  background: #171717;
+  color: #fff;
+  font: inherit;
+}
+
+.slots-result-count {
+  flex: 0 0 auto;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.slots-catalog-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(calc(100% - 32px), 1100px);
+  margin: 0 auto 12px;
+}
+
+.slots-catalog-meta h1 {
+  margin: 0;
+  color: #f3f3f3;
+  font-size: clamp(17px, 3vw, 22px);
+}
+
+.slots-catalog-meta .slots-result-count {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.slots-page .game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: min(calc(100% - 32px), 1100px);
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.slots-page .game-grid .game-card {
+  display: flex;
+  width: 100%;
+}
+
+.slots-page .game-card h3 {
+  min-height: 2.6em;
+}
+
+.slots-empty-state {
+  width: min(calc(100% - 32px), 1100px);
+  margin: 28px auto;
+  color: #ccc;
+  text-align: center;
+}
+
+.slots-page .slots-live-jp.active {
+  border-color: #52e083;
+  box-shadow: 0 0 0 2px rgba(82, 224, 131, .2);
+}
+
+@media (max-width: 580px) {
+  .slots-page-main {
+    padding-top: 12px;
+  }
+
+  .slots-page .game-grid {
+    gap: 10px;
+  }
+
+  .slots-page .game-card h3 {
+    padding: 8px 4px;
+  }
+}

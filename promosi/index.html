@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palapa88</title>
+  <link rel="stylesheet" href="styles.css?v=sticky-header-7">
+  <script src="script.js?v=filter-1" defer></script>
+</head>
+<body>
+  <main class="page-main">
+    <div class="event-banner-wrap">
+      <img class="event-banner" src="../banner-daftar.png" alt="Banner promosi">
+      <section class="event-stats" aria-label="Statistik bonus bulan ini">
+        <article class="event-stat">
+          <h2><strong>Bonus bulan ini</strong></h2>
+          <p><strong>Rp 2.938.917.908</strong></p>
+        </article>
+        <article class="event-stat-pengguna">
+          <h2><strong>Jumlah claim bonus bulan ini</strong></h2>
+          <p><strong>13847</strong></p>
+        </article>
+      </section>
+    </div>
+    <nav class="event-filter-buttons" aria-label="Filter bonus">
+      <button type="button" class="event-filter-button" data-event-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="event-filter-button" data-event-filter="deposit" aria-pressed="false">Deposit</button>
+      <button type="button" class="event-filter-button" data-event-filter="cashback" aria-pressed="false">Cashback</button>
+    </nav>
+    <section id="event-cards" class="event-cards" aria-label="Pilihan bonus dan event">
+      <article class="event-card">
+        <img src="Angpao.png" alt="Ilustrasi bonus Angpao">
+        <div class="event-card-caption">
+          <h2>Angpao</h2>
+          <button type="button" class="event-card-details" aria-expanded="false" aria-controls="info-angpao">Rincian</button>
+        </div>
+        <div class="event-card-info" id="info-angpao" role="region" aria-label="Informasi Angpao" hidden>
+          Bagikan suasana perayaan dengan promo Angpao dari Palapa88. Materi promo menyebut bonus hingga 500K dan total hadiah 15jt. Klaim dijadwalkan pada pukul 09:00, 12:00, dan 20:00. Periksa syarat dan ketentuan yang berlaku untuk mengetahui cara klaim serta detail program.
+        </div>
+      </article>
+      <article class="event-card" data-category="deposit">
+        <img src="Bonus_Harian.png" alt="Ilustrasi Bonus Harian">
+        <div class="event-card-caption">
+          <h2>Bonus Harian</h2>
+          <button type="button" class="event-card-details" aria-expanded="false" aria-controls="info-bonus-harian">Rincian</button>
+        </div>
+        <div class="event-card-info" id="info-bonus-harian" role="region" aria-label="Informasi Bonus Harian" hidden>
+          Promo Bonus Harian menawarkan bonus deposit 10% khusus slot games. Sebelum mengklaim, baca ketentuan promosi untuk mengetahui detail deposit dan aturan yang berlaku.
+        </div>
+      </article>
+      <article class="event-card" data-category="cashback">
+        <img src="Cashback.png" alt="Banner promo cashback Palapa88">
+        <div class="event-card-caption">
+          <h2>Cashback</h2>
+          <button type="button" class="event-card-details" aria-expanded="false" aria-controls="info-cashback">Rincian</button>
+        </div>
+        <div class="event-card-info" id="info-cashback" role="region" aria-label="Informasi Cashback" hidden>
+          Nikmati cashback sesuai ketentuan promo. Informasi nominal, periode, dan persyaratan mengikuti ketentuan yang berlaku.
+        </div>
+      </article>
+      <article class="event-card">
+        <img src="Papan_Peringkat.png" alt="Ilustrasi Papan Peringkat">
+        <div class="event-card-caption">
+          <h2>Papan Peringkat</h2>
+          <button type="button" class="event-card-details" aria-expanded="false" aria-controls="info-papan-peringkat">Rincian</button>
+        </div>
+        <div class="event-card-info" id="info-papan-peringkat" role="region" aria-label="Informasi Papan Peringkat" hidden>
+          Papan Peringkat Natal &amp; Tahun Baru menampilkan kompetisi berdasarkan total taruhan. Sesuai materi promosi, semakin besar total taruhan, semakin tinggi peringkat dan semakin besar hadiah yang bisa dibawa pulang. Periksa periode event dan ketentuan penilaian untuk informasi lengkap.
+        </div>
+      </article>
+      <article class="event-card">
+        <img src="Turnamen_Turnover.png" alt="Ilustrasi Turnamen Turnover">
+        <div class="event-card-caption">
+          <h2>Turnamen Turnover</h2>
+          <button type="button" class="event-card-details" aria-expanded="false" aria-controls="info-turnamen-turnover">Rincian</button>
+        </div>
+        <div class="event-card-info" id="info-turnamen-turnover" role="region" aria-label="Informasi Turnamen Turnover" hidden>
+          Turnamen Turnover menawarkan kesempatan memenangkan hadiah setiap hari. Materi promosi mencantumkan total hadiah 1.000.000 IDR. Periksa periode, aturan perhitungan turnover, dan syarat keikutsertaan sebelum berpartisipasi.
+        </div>
+      </article>
+      <p class="event-empty-state" role="status" hidden>Gambar untuk kategori ini belum tersedia.</p>
+    </section>
+  </main>
+</body>
+</html>

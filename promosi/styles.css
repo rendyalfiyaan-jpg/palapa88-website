@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  min-height: 100vh;
+  background: #111;
+}
+
+body {
+  min-height: 135vh;
+  background: #222222;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 8px clamp(12px, 3vw, 28px);
+  background: #222222;
+}
+
+.page-main {
+  width: min(calc(100% - 24px), 1100px);
+  margin: 16px auto 32px;
+}
+
+.event-banner-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.event-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.event-stats {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 4fr));
+  gap: 200px;
+  margin: -9px;
+}
+
+.event-stat {
+  background: linear-gradient(to bottom, transparent 0%, #222222 80%);
+  min-width: 198px;
+  padding: 14px 12px;
+  border: 0px solid #fff;
+  border-radius: 0px;
+  text-align: center;
+  margin-top: 9px;
+}
+
+.event-stat h2 {
+  margin: 0 0 5px;
+  color: #ffffff;
+  font-size: clamp(12px, 2.5vw, 16px);
+  font-weight: 7000;
+  -webkit-text-stroke: none;
+}
+
+.event-stat p {
+  margin: 0;
+  color: gold;
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 7000;
+  -webkit-text-stroke: 0, 1px #000;
+}
+
+.event-stat-pengguna {
+  background: linear-gradient(to bottom, transparent 0%, #222222 80%);
+  min-width: 198px;
+  padding: 14px 12px;
+  border: 0px solid #fff;
+  border-radius: 0px;
+  text-align: center;
+}
+
+.event-stat-pengguna h2 {
+  margin: 0 0 5px;
+  color: #ffffff;
+  font-size: clamp(12px, 2.5vw, 16px);
+  font-weight: 7000;
+  -webkit-text-stroke: none;
+}
+
+.event-stat-pengguna p {
+  margin: 0;
+  color: seagreen;
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: 7000;
+  -webkit-text-stroke: 0, 1px #000;
+}
+
+.event-filter-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.event-filter-button {
+  flex: 0 0 86px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(218, 190, 98, .5);
+  border-radius: 4px;
+  background: #333333;
+  color: #fff;
+  font: 600 13px Arial, sans-serif;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.event-filter-button[aria-pressed="true"] {
+  color: gold;
+  border-color: gold;
+}
+
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.event-card {
+  overflow: hidden;
+  border: 1px solid rgba(218, 190, 98, .35);
+  border-radius: 8px;
+  background: #292929;
+  text-align: left;
+}
+
+.event-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.event-card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.event-card h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(16px, 2vw, 20px);
+}
+
+.event-card-details {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(218, 190, 98, .65);
+  border-radius: 4px;
+  background: #333;
+  color: gold;
+  font: 600 13px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.event-card-info {
+  margin: 0 12px 12px;
+  padding: 10px;
+  border-radius: 4px;
+  background: #222;
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.event-empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  color: #ddd;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .event-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .page-main {
+    width: calc(104% - 16px);
+    margin-top: 0;
+  }
+  
+  .event-banner-wrap {
+    border-radius: 1px;
+  }
+  
+  .event-banner {
+    max-height: 45vh;
+  }
+  
+  .event-stats {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    gap: 8px;
+  }
+  
+  .event-stat {
+    padding: 8px 5px;
+  }
+  
+  .event-filter-buttons {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  
+  .event-filter-button {
+    flex-basis: 86px;
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .event-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+}
